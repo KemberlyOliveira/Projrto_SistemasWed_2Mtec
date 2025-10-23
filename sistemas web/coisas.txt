@@ -1,0 +1,97 @@
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor 
+
+os negocios acima subustitui as coisasas abaixo:
+
+/*
+
+   // metodos construtores
+   //cria altomaticamente =>  botao direito + sequise genereitor
+
+   // metodo construtor vazio     
+
+   public Aluno() {
+      // nao persisacriar
+      // noa sei o que tem dentro 
+      //consatruir espaco na memoria para reveber os dados
+      // espera pro algo sem saber o q espera
+   }
+
+   // metodo construtor cheio
+
+   public Aluno(Integer idAluno, String nomeAluno, String cpfAluno, String enderecoAluno, String telefoneAluno,
+         String rmAluno) {
+      this.idAluno = idAluno;
+      this.nomeAluno = nomeAluno;
+      this.cpfAluno = cpfAluno;
+      this.enderecoAluno = enderecoAluno;
+      this.telefoneAluno = telefoneAluno;
+      this.rmAluno = rmAluno;
+      //para listagem, para coisas especificas
+      //sei o que tem dentro
+      //espera pro algo sabendo o q espera
+   }
+
+    //metodos acesores - SEt's e Get's
+     //ao faser isso vira protected
+      /* modificadores de acesso 
+       * privit
+       * public
+       * protected
+       * */
+      /*set atriburi valor
+       * get pegar o volor
+       * isso faz ser um atributo protected
+       * um  encapisulamento
+     
+
+   public Integer getIdAluno() {
+      return idAluno;
+   }
+
+   public void setIdAluno(Integer idAluno) {
+      this.idAluno = idAluno;
+   }
+
+   public String getNomeAluno() {
+      return nomeAluno;
+   }
+
+   public void setNomeAluno(String nomeAluno) {
+      this.nomeAluno = nomeAluno;
+   }
+
+   public String getCpfAluno() {
+      return cpfAluno;
+   }
+
+   public void setCpfAluno(String cpfAluno) {
+      this.cpfAluno = cpfAluno;
+   }
+
+   public String getEnderecoAluno() {
+      return enderecoAluno;
+   }
+
+   public void setEnderecoAluno(String enderecoAluno) {
+      this.enderecoAluno = enderecoAluno;
+   }
+
+   public String getTelefoneAluno() {
+      return telefoneAluno;
+   }
+
+   public void setTelefoneAluno(String telefoneAluno) {
+      this.telefoneAluno = telefoneAluno;
+   }
+
+   public String getRmAluno() {
+      return rmAluno;
+   }
+
+   public void setRmAluno(String rmAluno) {
+      this.rmAluno = rmAluno;
+   } */

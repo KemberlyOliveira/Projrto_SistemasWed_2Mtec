@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Predio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="row row-cols-auto ">
+           
+            <div class="col ">
+                <h1>Cadastro do Predio</h1>
+                <form th:action="@{/predios/salvar}" method="POST" th:object="${predio}">
+
+                    <label for="enderecoPredio">Endereco:</label>
+                    <input type="text" class="form-control" name="enderecoPredio" th:field="*{enderecoPredio}" placeholder="Incira o seu Endereço">
+                    <br />
+
+                    <label for="cidadePredio">Cidade do Predio:</label>
+                    <input type="text" class="form-control" name="cidadePredio" th:field="*{cidadePredio}" placeholder="Incira a sua Cidade">
+                    <br />
+
+                    <label for="nrandarePredio">Numero de Andar do Predio:</label>
+                    <input type="text" class="form-control" name="nrandarePredio" th:field="*{nrandarePredio}" placeholder="Incira o seu Numero de Andar do Predio">
+                    <br />
+
+                    <input type="submit" name="Cadastrar" class="btn btn-outline-primary mb-3">
+
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

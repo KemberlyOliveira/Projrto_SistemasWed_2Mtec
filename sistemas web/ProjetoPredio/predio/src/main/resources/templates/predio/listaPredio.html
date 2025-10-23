@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="htt://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Predios</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row grid text-center">
+            <div class=" col-12 link">
+                <h1><label for="Lista predios"></label></h1>
+                <h3><a href="/predios/criar">Cadastrar</a></h3>
+            </div>   
+            <div class="col">
+                <!--Tabela para exibir os cadaratros dos alonos-->
+                <table class="table table-bordered border-secondary">
+                    <tr>
+                        <td colspan="9" class="table-success fw-bold h5">Lista de Predios </td>
+                    </tr>
+                    <tr>
+                        <th class="table-success">ID</th>
+                        <th class="table-success">Endereco</th>
+                        <th class="table-success">Cidade do Predio:</th>
+                        <th class="table-success">Numero de Andar do Predio:</th>
+                        <th colspan="2" class="table-success">Acoes</th>
+                    </tr>
+                    <tr th:each="predio : ${predios}">
+                        <td th:text="${predio.idPredio}" class="table-info">*</td>
+                        <td th:text="${predio.enderecoPredio}" class="table-info">*</td>
+                        <td th:text="${predio.cidadePredio}" class="table-info">*</td>
+                        <td th:text="${predio.nrandarePredio}" class="table-info">*</td>
+                        <td class="table-primary"><a th:href="@{/predios/editar/{id}(id=${predio.idPredio})}" >Editar</a></td>
+                        <td class="table-primary"><a th:href="@{/predios/excluir/{id}(id=${predio.idPredio})}" >Excluir</a></td>
+                    </tr>
+                </table>
+            </div> 
+        </div>
+    </div>
+
+
+</body>
+
+</html>

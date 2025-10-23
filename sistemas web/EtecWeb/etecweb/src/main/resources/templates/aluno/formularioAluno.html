@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Alunos</title>
+</head>
+<body>
+    <h1>Cadastro de Aluno</h1>
+    <form th:action="@{/alunos/salvar}" method="POST" th:object="${aluno}">
+
+         <label for="nomeAluno">Nome:</label>
+         <input type="text" name="nomeAluno" th:field="*{nomeAluno}" >
+         <br/>
+
+         <label for="enderecoAluno">Endereco:</label>
+         <input type="text" name="enderecoAluno" th:field="*{enderecoAluno}" >
+         <br/>
+
+         <label for="cpfAluno">CPF:</label>
+         <input type="text" name="cpfAluno" th:field="*{cpfAluno}" >
+         <br/>
+
+         <label for="telefoneAluno">Telefone:</label>
+         <input type="text" name="telefoneAluno" th:field="*{telefoneAluno}" >
+         <br/>
+
+         <label for="rmAluno">RM:</label><!--continua-->
+         <input type="text" name="rmAluno" th:field="*{rmAluno}" >
+         <br/>
+
+         <label for="idCurso"></label>
+         <select th:field="*{curso}">
+            <option value="" disabled selected>selecione um curso</option>
+            <option th:each="curso : ${cursos}"
+                    th:text="${curso.nomeCurso}"
+                    th:value="${curso.idCurso}"
+            ></option>
+         </select><br>
+
+         <label for="idCidade"></label>
+         <select th:field="*{cidade}">
+            <option value="" disabled selected>selecione uma cidade</option>
+            <option th:each="cidade : ${cidades}"
+                    th:text="${cidade.nomeCidade}"
+                    th:value="${cidade.idCidade}"
+            ></option>
+         </select><br>
+
+         <input type="submit" name="Cadastrar">
+
+    </form>     
+ 
+</body>
+</html>

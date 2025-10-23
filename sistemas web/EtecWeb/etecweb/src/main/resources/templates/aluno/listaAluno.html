@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="htt://www.thymeleaf.org"> 
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Alunos</title>
+</head>
+<body>
+    <h1 align="center"><label for="Lista de alunos"></label></h1>
+    <h3 align="center"><a href="/alunos/criar">Cadastrar</a></h3>
+    <h3 align="center"><a href="/etecweb">voltar</a></h3>
+    <!--Tabela para exibir os cadaratros dos alonos-->
+    <table align="center" border="1">
+        <tr>
+            <td colspan="10" align="center">Lista de Alunos </td>
+        </tr>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th> 
+            <th>Endereco</th>
+            <th>CPF</th>
+            <th>Telefone</th>
+            <th>RM</th><!-- serve para deichar em negrito e cerntralizado-->
+            <th colspan="2">Acoes</th>
+        </tr>
+        <tr th:each="aluno : ${alunos}">
+            <td th:text="${aluno.idAluno}">*</td>
+            <td th:text="${aluno.nomeAluno}">*</td>
+            <td th:text="${aluno.enderecoAluno}">*</td>
+            <td th:text="${aluno.cpfAluno}">*</td>
+            <td th:text="${aluno.telefoneAluno}">*</td>
+            <td th:text="${aluno.rmAluno}">*</td>
+            <td th:text="${aluno.curso.nomeCurso}">*</td>
+            <td><a th:href="@{/alunos/editar/{id}(id=${aluno.idAluno})}">Editar</a></td>
+            <td><a th:href="@{/alunos/excluir/{id}(id=${aluno.idAluno})}">Excluir</a></td>
+        </tr>
+    </table>
+
+</body>
+</html>
