@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import br.com.eteweb.etecweb.dto.AlunoTelefone;
 import br.com.eteweb.etecweb.entity.Aluno;
 import br.com.eteweb.etecweb.repository.AlunoRepository;
 
@@ -33,5 +34,10 @@ public class AlunoService {
     // metodo para buscar o aluno pelo id
     public Aluno findById(Integer idAluno) {
         return alunoRepository.findById(idAluno).orElse(null);
+    }
+
+    //Metodo para buscar nome e telefone dos alunos
+    public List<AlunoTelefone> buscarAlunoTelefones(){
+        return alunoRepository.buscarNomesETelefones();
     }
 }

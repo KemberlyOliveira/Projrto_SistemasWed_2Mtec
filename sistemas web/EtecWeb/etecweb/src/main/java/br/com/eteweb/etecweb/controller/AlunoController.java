@@ -4,6 +4,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+
+import br.com.eteweb.etecweb.dto.AlunoTelefone;
 import br.com.eteweb.etecweb.entity.Aluno;
 import br.com.eteweb.etecweb.entity.Curso;
 import br.com.eteweb.etecweb.service.AlunoService;
@@ -77,5 +79,13 @@ public class AlunoController {
         model.addAttribute("cursos", cursos);
         // Retorna a página de formulário de alunos
         return "aluno/formularioAluno";
+    }
+
+    //metodo para buscar os nomes e telefones dos alunos
+    @GetMapping("/listar-nome-telefone")
+        public String listaNOmeTelefone (Model model) {
+        List<AlunoTelefone> alunos = alunoService.buscarAlunoTelefones();
+        model.addAttribute("alunos",alunos);
+        return "aluno/listaNomeTelefone";
     }
 }
